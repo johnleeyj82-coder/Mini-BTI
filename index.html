@@ -43,7 +43,7 @@ button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible,su
 #hero .ghost{color:#1d1c19;text-decoration:none;display:inline-flex;align-items:center}
 .sheet{background:#fffdf4;border-radius:18px;padding:22px;box-shadow:0 30px 50px -30px #6b5400;color:#1d1c19}
 .sheet ol{list-style:none;margin:0;padding:0;display:grid}
-.sheet li{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #ece4c8}
+.sheet li{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #ece4c8}
 .sheet li:last-child{border:0}
 .sheet .n{font-family:"Black Han Sans",sans-serif;font-size:22px;color:var(--red)}
 .sheet b{display:block}
@@ -66,11 +66,11 @@ button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible,su
     </div>
     <div class="sheet" aria-label="실험 순서">
       <ol>
-        <li><span class="n">1</span><span><b>풍선 불기</b><small>Balloon Analogue Risk Task</small></span><span class="ax">E/I</span></li>
-        <li><span class="n">2</span><span><b>입 길이 맞히기</b><small>Probabilistic Reward Task</small></span><span class="ax">E/I</span></li>
-        <li><span class="n">3</span><span><b>벽돌 아이디어</b><small>Alternate Uses Task</small></span><span class="ax">S/N</span></li>
-        <li><span class="n">4</span><span><b>돈 나누기</b><small>독재자 게임, 공공재 게임</small></span><span class="ax">T/F</span></li>
-        <li><span class="n">5</span><span><b>지금 vs 나중</b><small>Kirby 지연 할인 과제</small></span><span class="ax">J/P</span></li>
+        <li><span class="n">1</span><span><b>풍선 불기</b></span></li>
+        <li><span class="n">2</span><span><b>입 길이 맞히기</b></span></li>
+        <li><span class="n">3</span><span><b>벽돌 아이디어</b></span></li>
+        <li><span class="n">4</span><span><b>돈 나누기</b></span></li>
+        <li><span class="n">5</span><span><b>지금 vs 나중</b></span></li>
       </ol>
     </div>
   </div>
@@ -103,6 +103,7 @@ button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible,su
 .foot{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:0 22px 22px}
 .intro{max-width:600px}
 .intro p{margin-inline:auto}
+.an .note{grid-column:1/-1;margin-top:0}
 .note{text-align:start;background:var(--soft);border-radius:14px;padding:12px 16px;margin-top:14px}
 .note summary{cursor:pointer;font-weight:700;min-height:32px}
 .note dl{margin:8px 0 0;display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:6px 12px;font-size:15px}
@@ -245,7 +246,7 @@ button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible,su
 </style>
 <section id="result" class="band" hidden>
   <div class="wrap">
-    <div class="warn"><span class="tag">재미로 볼 것</span><p><b>미니게임 다섯 판으로 찍어 본 MBTI다.</b> 실험은 진짜 논문에서 가져왔지만, 판 수가 적고 기준값도 대략적이라 진짜 MBTI랑 다르게 나오는 게 정상이다. 얼마나 비슷하게 맞히나 구경하는 용도로만.</p></div>
+    <div class="warn"><span class="tag">재미로 볼 것</span><p><b>미니게임 다섯 판으로 찍어 본 결과.</b> 실험은 진짜 논문에서 가져왔지만 판 수도 적고 기준값도 대충이라, 진짜 MBTI랑 다르게 나와도 이상한 거 아님. 얼마나 비슷하게 맞히나 구경용.</p></div>
     <div class="top">
       <article class="type" id="typeCard"></article>
       <div>
@@ -254,10 +255,10 @@ button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible,su
         <div class="actions"><button class="btn" id="again">다시 하기</button><button class="ghost" id="copy">결과 복사</button><span id="copied" class="mute" aria-live="polite"></span></div>
       </div>
     </div>
-    <div class="sec"><h2>진짜 MBTI랑 왜 같고 왜 다를까</h2><p class="mute">축마다 게임이 본 것과 MBTI 검사가 묻는 것은 조금씩 다르다. 그 차이에서 일치와 불일치가 나온다.</p>
+    <div class="sec"><h2>진짜 MBTI랑 왜 같고 왜 다를까</h2><p class="mute">축마다 게임이 본 거랑 MBTI가 묻는 게 조금씩 달라서, 같게도 나오고 다르게도 나옴.</p>
       <div class="real" id="realBox"><select id="realSel" aria-label="내 진짜 MBTI"></select></div><div class="cmp" id="cmp"></div></div>
     <div class="sec"><h2>적어도 오늘의 '나'</h2><div class="sit" id="sit"></div></div>
-    <div class="sec"><h2>실험별 분석</h2><p class="mute">실험마다 원래 무엇을 재는 과제인지, 내 숫자가 어느 정도인지, 연구에서는 보통 얼마나 나오는지.</p><div class="ana" id="ana"></div></div>
+    <div class="sec"><h2>실험별 분석</h2><p class="mute">원래 어떤 실험인지, 뭘 재는지, 내 숫자는 어느 정도인지.</p><div class="ana" id="ana"></div></div>
   </div>
 </section>
 
@@ -287,6 +288,7 @@ button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible,su
 
 <style>
 #refs{background:var(--sun);color:#1d1c19}
+#refs[hidden]{display:none}
 #refs ol{margin:0;padding-left:1.3em;columns:2 340px;column-gap:40px}
 #refs li{margin-bottom:12px;break-inside:avoid;font-size:15px}
 #refs a{color:#1d1c19}
@@ -294,12 +296,12 @@ button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible,su
 #refs .honest p{color:#3a372d;font-size:15px}
 footer{padding:20px max(5vw,16px) 32px;color:var(--mute);font-size:14px}
 </style>
-<section id="refs" class="band">
+<section id="refs" class="band" hidden>
   <div class="wrap">
     <h2>근거와 한계</h2>
     <div class="honest">
-      <p><b>왜 Big Five를 거치나.</b> MBTI 네 축을 곧바로 재는 행동 실험은 없다. 대신 MBTI의 E/I, S/N, T/F, J/P가 Big Five의 외향성, 개방성, 우호성, 성실성과 각각 겹친다는 연구(McCrae &amp; Costa, 1989)가 있어서, 각 축마다 해당 Big Five 성향과 연결된 실험을 골랐다.</p>
-      <p><b>왜 결과가 흔들리나.</b> 같은 성향이라도 설문으로 잰 점수와 행동 실험 점수는 약하게만 연결된다(Dang, King &amp; Inzlicht, 2020). 게다가 여기서는 원래 실험보다 판 수를 크게 줄였다. 풍선은 90개 대신 12개, 입 길이는 300번 대신 60번.</p>
+      <p><b>왜 Big Five를 거쳤나.</b> MBTI 네 축을 바로 재는 행동 실험은 없음. 대신 E/I, S/N, T/F, J/P가 Big Five의 외향성, 개방성, 우호성, 성실성이랑 각각 겹친다는 연구(McCrae &amp; Costa, 1989)가 있어서, 축마다 그 성향이랑 연결된 실험을 골랐음.</p>
+      <p><b>왜 결과가 흔들리나.</b> 같은 성향이라도 설문 점수랑 행동 실험 점수는 원래 약하게만 연결됨(Dang, King &amp; Inzlicht, 2020). 게다가 판 수도 확 줄였음. 풍선은 90개 대신 12개, 입 길이는 300번 대신 60번.</p>
     </div>
     <ol>
       <li>McCrae, R. R., &amp; Costa, P. T. (1989). Reinterpreting the Myers-Briggs Type Indicator from the perspective of the five-factor model of personality. <i>Journal of Personality, 57</i>(1), 17-40. <a href="https://doi.org/10.1111/j.1467-6494.1989.tb00759.x">doi</a></li>
@@ -318,7 +320,7 @@ footer{padding:20px max(5vw,16px) 32px;color:var(--mute);font-size:14px}
     </ol>
   </div>
 </section>
-<footer>MBTI는 The Myers-Briggs Company의 상표다. 이 테스트는 공식 검사와 관계없는 재미용 추측이다.</footer>
+<footer>MBTI는 The Myers-Briggs Company 상표. 공식 검사랑 상관없는 재미용.</footer>
 
 <script>
 {
@@ -389,18 +391,18 @@ function drawGuest() {
 // ---------- frame ----------
 const TASKS = [
   { name: '방명록', sub: '', run: gate, skip: 1 },
-  { name: '풍선 불기', sub: 'Balloon Analogue Risk Task · Lejuez 외 (2002)', run: bart },
-  { name: '입 길이 맞히기', sub: 'Probabilistic Reward Task · Pizzagalli 외 (2005)', run: prt },
-  { name: '벽돌 아이디어', sub: 'Alternate Uses Task · Guilford (1967)', run: aut },
-  { name: '돈 나누기', sub: '독재자 게임 · 공공재 게임', run: money },
-  { name: '지금 vs 나중', sub: 'Monetary Choice Questionnaire · Kirby 외 (1999) 방식', run: delay }
+  { name: '풍선 불기', sub: '', run: bart },
+  { name: '입 길이 맞히기', sub: '', run: prt },
+  { name: '벽돌 아이디어', sub: '', run: aut },
+  { name: '돈 나누기', sub: '', run: money },
+  { name: '지금 vs 나중', sub: '', run: delay }
 ];
 const D = {}; let ti = 0, keyFn = null;
 const prog = () => $('prog').innerHTML = TASKS.slice(1).map((t, i) => `<i class="${i + 1 < ti ? 'done' : i + 1 === ti ? 'on' : ''}"></i>`).join('');
 function frame(i) { ti = i; prog(); $('tTitle').textContent = i ? `${i}. ${TASKS[i].name}` : TASKS[0].name; $('tSub').textContent = TASKS[i].sub; keyFn = null; TASKS[i].run(); }
 function view(body, foot = '') { $('body').innerHTML = body; $('foot').innerHTML = foot; }
-function intro(html, notes, btn, go) {
-  view(`<div class="intro">${html}<details class="note"><summary>실험 노트: 원래 어떤 실험인가</summary><dl>${notes.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl></details></div>`, `<button class="btn" id="startT">${btn}</button>`);
+function intro(html, btn, go) {
+  view(`<div class="intro">${html}</div>`, `<button class="btn" id="startT">${btn}</button>`);
   $('startT').onclick = () => { ac(); go(); };
 }
 function done(html, label = '다음 실험') { view(`<div class="intro">${html}</div>`, `<button class="btn" id="nx">${label}</button>`); $('nx').onclick = next; }
@@ -411,11 +413,11 @@ $('go').onclick = () => $('lab').scrollIntoView({ behavior: RM ? 'auto' : 'smoot
 // ---------- 0. gate ----------
 function gate() {
   let saved = null; try { saved = JSON.parse(localStorage.getItem('bti-me') || 'null'); } catch (e) { }
-  view(`<form class="gate" id="gf"><p class="big" style="text-align:center">방명록에 한 줄 남기고 시작</p>
+  view(`<form class="gate" id="gf"><p class="big" style="text-align:center">누구세요?</p>
     <label>이름<input type="text" id="gName" maxlength="20" autocomplete="nickname"></label>
     <label class="chk"><input type="checkbox" id="gAnon"> 익명으로 남기기</label>
     <label>내 진짜 MBTI<select id="gReal" required><option value="">고르기</option>${TYPES.map(t => `<option>${t}</option>`).join('')}<option value="?">잘 모름</option></select></label>
-    <p class="small">익명이어도 페이지 주인은 남긴 시각으로 누군지 짐작할 수 있다.</p></form>`,
+    <p class="small">익명이어도 남긴 시각으로 누군지 티 날 수 있음</p></form>`,
     `<button class="btn" id="gGo" form="gf">방명록 쓰고 시작</button>`);
   if (saved) { $('gName').value = saved.anon ? '' : saved.name || ''; $('gAnon').checked = !!saved.anon; $('gReal').value = saved.real || ''; }
   const sync = () => { $('gName').disabled = $('gAnon').checked; }; $('gAnon').onchange = sync; sync();
@@ -426,11 +428,7 @@ function gate() {
 // ---------- 1. BART ----------
 function bart() {
   const N = 12, MAX = 64, VAL = 50, breaks = Array.from({ length: N }, () => 1 + Math.floor(Math.random() * MAX)), st = { i: 0, pumps: 0, bank: 0, temp: 0, log: [] };
-  intro(`<p class="big">풍선을 불수록 돈이 쌓인다.</p><p>한 번 불 때마다 <b>${VAL}원</b>이 이번 풍선에 쌓인다. <b>모으기</b>를 누르면 그 돈이 지갑으로 간다. 풍선이 터지면 그 풍선에 쌓인 돈은 날아간다. 풍선은 ${N}개, 터지는 지점은 풍선마다 다르다.</p><p class="small">스페이스: 불기, 엔터: 모으기</p>`,
-    [['원래 실험', '2002년 Lejuez 연구진. 참가자는 풍선 90개(주황, 노랑, 파랑 각 30개)를 불었고, 한 번 불 때 5센트였다. 색마다 터지는 확률이 달랐다.'],
-     ['재는 것', '보상을 위해 손실 위험을 얼마나 감수하는지(위험 감수 성향). 점수가 높을수록 자극 추구, 충동성 설문 점수가 높았다.'],
-     ['점수', '안 터진 풍선에서 분 횟수의 평균(adjusted average pumps). 터진 풍선은 사람이 멈추려던 지점을 알 수 없어서 뺀다.'],
-     ['이 버전', '풍선 12개, 한 색만, 1~64번 사이에서 무작위로 터짐. 기대 수익이 가장 큰 지점은 32번 근처.']], '첫 풍선 받기', draw);
+  intro(`<p class="big">풍선 불수록 돈이 쌓임</p><p>한 번 누를 때마다 <b>${VAL}원</b>. <b>모으기</b> 누르면 지갑으로 감. 터지면 그 풍선 돈은 날아감. 풍선은 ${N}개.</p><p class="small">스페이스 불기, 엔터 모으기</p>`, '시작', draw);
   function draw() { const s = .62 + st.pumps / MAX * 1.2;
     view(`<div style="width:100%"><div class="stat"><div><b>${st.i + 1}/${N}</b><span>풍선</span></div><div><b id="tmp">${won(st.temp)}</b><span>이번 풍선</span></div><div><b>${won(st.bank)}</b><span>모은 돈</span></div></div>
       <div class="bwrap"><svg class="bal" id="bal" width="200" height="250" viewBox="0 0 120 150" style="--s:${s};transform:scale(${s})"><path d="M60 8C30 8 14 32 14 58c0 30 26 52 46 60 20-8 46-30 46-60C106 32 90 8 60 8Z" fill="${['#d9452b', '#3c6cff', '#12a07d', '#e8a317'][st.i % 4]}"/><path d="M38 30c-8 8-11 18-10 28" stroke="#fff" stroke-opacity=".5" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M54 118h12l-6 9z" fill="#00000040"/><path d="M60 127c-6 8 6 12 0 22" stroke="currentColor" stroke-width="2" fill="none"/></svg></div></div>`,
@@ -446,7 +444,7 @@ function bart() {
     const safe = st.log.filter(l => !l.pop), mean = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0, sd = a => { const m = mean(a); return Math.sqrt(mean(a.map(x => (x - m) ** 2))); };
     const afterPop = [], afterBank = []; st.log.forEach((l, i) => { if (i) (st.log[i - 1].pop ? afterPop : afterBank).push(l.p); });
     D.bart = { adj: mean(safe.map(l => l.p)), cv: safe.length > 1 ? sd(safe.map(l => l.p)) / mean(safe.map(l => l.p)) : 0, pops: st.log.filter(l => l.pop).length, bank: st.bank, n: N, max: MAX, afterPop: mean(afterPop), afterBank: mean(afterBank), nPop: afterPop.length };
-    if (st.bank >= 3000) toast('도전 과제 달성!', `풍선으로 ${won(st.bank)}`); done(`<p class="big">${won(st.bank)} 모았다.</p><p>풍선 ${N}개 중 ${D.bart.pops}개가 터졌다.</p>`); }
+    if (st.bank >= 3000) toast('도전 과제 달성!', `풍선으로 ${won(st.bank)}`); done(`<p class="big">${won(st.bank)} 모음</p><p>풍선 ${N}개 중 ${D.bart.pops}개 터짐</p>`); }
 }
 
 // ---------- 2. PRT ----------
@@ -454,11 +452,7 @@ function prt() {
   const N = 60, rich = Math.random() < .5 ? 'long' : 'short', trials = shuffle(Array.from({ length: N }, (_, i) => i % 2 ? 'long' : 'short'));
   const richRew = shuffle(Array.from({ length: N / 2 }, (_, i) => i < 18)), leanRew = shuffle(Array.from({ length: N / 2 }, (_, i) => i < 6));
   const st = { i: 0, rc: 0, ri: 0, lc: 0, li: 0, money: 0, rI: 0, lI: 0, ready: false };
-  intro(`<p class="big">입이 길었나, 짧았나?</p><p>얼굴에 입이 0.12초 동안만 나타난다. 입이 <b>짧았으면 왼쪽</b>, <b>길었으면 오른쪽</b>. 길이 차이가 작아서 헷갈리는 게 정상. 맞히면 가끔 <b>20원</b>.</p><p class="small">키보드: F(짧다), J(길다). 모두 ${N}번.</p>`,
-    [['원래 실험', '2005년 Pizzagalli 연구진. 지름 25mm 얼굴에 11.5mm 또는 13mm 입이 0.1초 동안 나오고, 100번씩 3블록, 모두 300번을 했다.'],
-     ['숨은 장치', '한쪽 답(예: 길다)을 맞혔을 때가 다른 쪽보다 3배 자주 보상을 받는다. 참가자는 이걸 모른다.'],
-     ['재는 것', '보상 민감성. 보상이 잦은 쪽으로 대답이 얼마나 쏠리는지를 신호 탐지 이론의 반응 편향 log b로 잰다. 외향성이 높은 사람일수록 이 편향이 컸다는 연구가 있다.'],
-     ['이 버전', '60번, 맞힌 쪽 보상 확률 60% 대 20%, 보상 20원. 어느 쪽이 보상이 잦은지는 사람마다 무작위.']], '시작', trial);
+  intro(`<p class="big">입이 길었나, 짧았나</p><p>입이 눈 깜빡할 새 나왔다 사라짐. <b>짧으면 왼쪽</b>, <b>길면 오른쪽</b>. 맞히면 가끔 <b>20원</b>.</p><p class="small">F 짧다, J 길다. ${N}번.</p>`, '시작', trial);
   function trial() { if (st.i >= N) return end(); const t = trials[st.i], w = t === 'long' ? 13 : 11.5;
     view(`<div style="width:100%"><div class="face" id="face"><span class="eye" style="left:30%"></span><span class="eye" style="right:30%"></span></div><div class="fb" id="fb"></div><p class="mute">${st.i + 1} / ${N}</p></div>`,
       `<div class="keys2"><button id="kS">짧다<small>F</small></button><button id="kL">길다<small>J</small></button></div>`);
@@ -470,7 +464,7 @@ function prt() {
   function end() { const { rc, ri, lc, li } = st, c = .5;
     const logb = .5 * Math.log(((rc + c) * (li + c)) / ((ri + c) * (lc + c))), logd = .5 * Math.log(((rc + c) * (lc + c)) / ((ri + c) * (li + c)));
     D.prt = { logb, logd, acc: (rc + lc) / N, richHit: rc / (rc + ri || 1), leanHit: lc / (lc + li || 1), rich, money: st.money, n: N };
-    done(`<p class="big">정답률 ${Math.round(D.prt.acc * 100)}%</p><p>사실 '${rich === 'long' ? '길다' : '짧다'}'를 맞혔을 때가 3배 자주 보상을 받았다. 이 실험이 보는 건 그쪽으로 대답이 얼마나 쏠렸는가.</p>`); }
+    done(`<p class="big">정답률 ${Math.round(D.prt.acc * 100)}%</p><p>${won(st.money)} 벌었음</p>`); }
 }
 
 // ---------- 3. AUT ----------
@@ -479,28 +473,21 @@ const CATS = { 건축: ['집', '건물', '벽', '담', '쌓', '건축', '짓', '
   운동: ['운동', '아령', '근력', '헬스', '스쿼트'], 요리: ['바베큐', '고기', '굽', '요리', '데우', '화덕', '피자', '찜질'], 예술: ['장식', '조각', '그림', '캔버스', '작품', '전시', '악기', '도장'], 생활: ['화분', '의자', '선반', '베개', '침대', '책상', '받침대', '정리'] };
 function aut() {
   const T = 90, ideas = [];
-  intro(`<p class="big">벽돌 한 장으로 할 수 있는 일은?</p><p>${T}초 동안 벽돌의 쓸모를 최대한 많이 적는다. 남들이 생각 못 할 것일수록 좋다. 하나 쓰고 엔터.</p><p class="small">예: 문 받침, 다리미 대신 옷 누르기</p>`,
-    [['원래 실험', 'Guilford(1967)가 만든 대체 용도 과제. "벽돌의 쓸모를 최대한 많이"가 가장 유명한 문항이다.'],
-     ['재는 것', '발산적 사고. 정답이 하나가 아닌 문제에서 아이디어를 넓게 뻗어 나가는 능력이다. Big Five 중 개방성과 가장 일관되게 연결된다.'],
-     ['점수', '유창성(개수), 독창성(드문 정도), 유연성(아이디어 종류 수), 정교성(구체적인 정도) 네 가지.'],
-     ['이 버전', '독창성은 흔한 답 목록에 없는 것, 유연성은 단어로 나눈 분야 수, 정교성은 평균 글자 수로 대신 계산한다. 원래는 사람이 채점한다.']], '타이머 시작', go);
+  intro(`<p class="big">벽돌로 뭘 할 수 있을까</p><p>${T}초 동안 생각나는 대로 다 적기. 하나 쓰고 엔터.</p>`, '타이머 시작', go);
   function go() { view(`<div class="idea"><div class="timer"><i id="bar"></i></div><form id="f"><input id="inp" autocomplete="off" placeholder="벽돌로..." aria-label="벽돌의 쓸모"><button class="btn">추가</button></form><div class="chips" id="chips"></div><p class="mute" id="cnt">0개</p></div>`);
     const t0 = performance.now(); $('inp').focus({ preventScroll: true });
     $('f').onsubmit = e => { e.preventDefault(); const v = $('inp').value.trim(); if (!v || ideas.includes(v)) return; ideas.push(v); $('inp').value = ''; SFX.pick(); const c = document.createElement('span'); c.textContent = v; $('chips').append(c); $('cnt').textContent = ideas.length + '개'; };
     const tick = setInterval(() => { const k = (performance.now() - t0) / 1000 / T; $('bar').style.width = Math.max(0, 1 - k) * 100 + '%'; if (k >= 1) { clearInterval(tick); end(); } }, 100); }
   function end() { const orig = ideas.filter(s => !COMMON.some(c => s.includes(c))), cats = new Set(ideas.map(s => Object.keys(CATS).find(k => CATS[k].some(w => s.includes(w))) || '기타:' + s));
     D.aut = { n: ideas.length, orig: orig.length, ratio: ideas.length ? orig.length / ideas.length : 0, flex: cats.size, elab: ideas.length ? ideas.reduce((a, s) => a + s.length, 0) / ideas.length : 0, sample: orig[0] || ideas[0] || '' };
-    if (ideas.length >= 10) toast('도전 과제 달성!', `아이디어 ${ideas.length}개`); done(`<p class="big">${ideas.length}개</p><p>그중 흔하지 않은 아이디어 ${orig.length}개.</p>`); }
+    if (ideas.length >= 10) toast('도전 과제 달성!', `아이디어 ${ideas.length}개`); done(`<p class="big">${ideas.length}개</p>`); }
 }
 
 // ---------- 4. money ----------
 function money() {
-  intro(`<p class="big">돈을 나눠 보자.</p><p>상황은 두 가지. 상대는 이 실험에 참가한 얼굴 모르는 사람이고, 다시 만날 일은 없다.</p>`,
-    [['독재자 게임', '받은 돈 중 일부를 모르는 사람에게 줄 수 있고, 상대는 거절할 수 없다. 1980~90년대 경제학 실험(Kahneman 외 1986, Forsythe 외 1994)에서 시작됐다. 수백 개 실험을 모은 메타분석에서 평균적으로 받은 돈의 28.3%를 줬다.'],
-     ['공공재 게임', '4명이 각자 공동 통에 돈을 넣으면 1.6배가 되어 4명이 똑같이 나눈다. 넣은 1원은 모두에게 0.4원씩 돌아온다. 혼자 이득을 보려면 0원이 정답이지만, 다들 넣으면 모두가 이득이다. 첫 판 평균 기여는 보통 40~50%.'],
-     ['재는 것', '모르는 사람을 향한 관대함과 협력. Big Five 우호성이 이런 게임에서 협력적이고 평등한 분배를 늘린다는 정리(Zhao & Smillie, 2015)가 있다.']], '첫 번째 상황', dict);
+  intro(`<p class="big">돈 나누기</p><p>상황 2개. 상대는 모르는 사람이고 다시 볼 일 없음.</p>`, '시작', dict);
   function dict() {
-    view(`<div class="money"><p><b>10,000원</b>을 받았다. 얼굴 모르는 상대에게 원하는 만큼 줄 수 있다. 상대는 거절할 수 없다.</p>
+    view(`<div class="money"><p><b>10,000원</b> 받음. 모르는 사람한테 얼마 줄지 정하기. 상대는 거절 못 함.</p>
       <div class="piles"><div class="pile"><span class="mute">내 몫</span><div class="stack" id="sMe"></div><b id="me">10,000원</b></div><div class="pile"><span class="mute">상대 몫</span><div class="stack" id="sYou"></div><b id="you">0원</b></div></div>
       <input type="range" id="dg" min="0" max="10000" step="1000" value="0" aria-label="상대에게 줄 돈"></div>`, `<button class="btn" id="ok">이렇게 나누기</button>`);
     const paint = g => { $('sMe').innerHTML = '<i></i>'.repeat((10000 - g) / 1000); $('sYou').innerHTML = '<i></i>'.repeat(g / 1000); $('me').textContent = won(10000 - g); $('you').textContent = won(g); };
@@ -508,17 +495,17 @@ function money() {
     $('ok').onclick = () => { D.dict = +$('dg').value / 10000; SFX.kaching(); earn(10000 * (1 - D.dict), $('sMe')); setTimeout(pg, 900); };
   }
   function pg() {
-    view(`<div class="money"><p>나와 모르는 사람 3명이 <b>10,000원</b>씩 받았다. 공동 통에 넣은 돈은 <b>1.6배</b>가 되어 4명에게 똑같이 나뉜다.</p>
+    view(`<div class="money"><p>나랑 모르는 사람 3명이 <b>10,000원</b>씩 받음. 공동 통에 넣은 돈은 <b>1.6배</b>가 돼서 4명이 똑같이 나눔.</p>
       <div class="piles"><div class="pile"><span class="mute">공동 통에</span><div class="stack" id="sPut"></div><b id="put">0원</b></div><div class="pile"><span class="mute">내 주머니에</span><div class="stack" id="sKeep"></div><b id="keep">10,000원</b></div></div>
       <input type="range" id="pgv" min="0" max="10000" step="1000" value="0" aria-label="공동 통에 넣을 돈"></div>`, `<button class="btn" id="ok">이만큼 넣기</button>`);
     const paint = g => { $('sPut').innerHTML = '<i></i>'.repeat(g / 1000); $('sKeep').innerHTML = '<i></i>'.repeat((10000 - g) / 1000); $('put').textContent = won(g); $('keep').textContent = won(10000 - g); };
     paint(0); let last = 0; $('pgv').oninput = e => { const g = +e.target.value; if (g !== last) { SFX.clink(); last = g; } paint(g); };
     $('ok').onclick = () => { const mine = +$('pgv').value; D.pg = mine / 10000; const others = [4000, 5000, 4000].map(x => x + (Math.random() < .5 ? -1000 : 1000)), pot = mine + others.reduce((a, b) => a + b, 0), share = pot * 1.6 / 4, pay = 10000 - mine + share;
       D.pgPay = pay; D.pgOthers = others;
-      view(`<div class="money"><div class="pot">${['나', 'A', 'B', 'C'].map((n, i) => `<div>${n}<b>${won(i ? others[i - 1] : mine)}</b></div>`).join('')}</div><p class="mute">다른 3명은 실험 평균(40~50%) 근처로 넣었다고 가정</p>
+      view(`<div class="money"><div class="pot">${['나', 'A', 'B', 'C'].map((n, i) => `<div>${n}<b>${won(i ? others[i - 1] : mine)}</b></div>`).join('')}</div><p class="mute">다른 3명은 보통 사람 평균만큼 넣었다고 침</p>
         <div class="potbig" id="potN">${won(pot)}</div><p id="potT">공동 통</p></div>`);
       SFX.clink(); setTimeout(() => { rollTo($('potN'), pot, pot * 1.6, 800); $('potT').textContent = '1.6배!'; SFX.kaching(); }, 700);
-      setTimeout(() => { $('potT').textContent = `4명이 ${won(share)}씩 나눠 가졌다. 내 최종 금액 ${won(pay)} (0원 넣었다면 ${won(10000 + (pot - mine) * .4)})`; earn(pay, $('potN')); }, 1800);
+      setTimeout(() => { $('potT').textContent = `4명이 ${won(share)}씩 가져감. 내 최종 ${won(pay)}`; earn(pay, $('potN')); }, 1800);
       setTimeout(() => { $('foot').innerHTML = '<button class="btn" id="nx">마지막 실험</button>'; $('nx').onclick = next; }, 2400); };
   }
 }
@@ -527,10 +514,7 @@ function money() {
 const MCQ = [[34, 35, 186], [54, 55, 117], [47, 50, 160], [25, 30, 80], [40, 55, 62], [24, 35, 29], [27, 50, 21], [25, 60, 14], [20, 55, 7]];
 function delay() {
   const items = shuffle(MCQ.slice()); let i = 0; const picks = [];
-  intro(`<p class="big">지금 받을까, 나중에 더 받을까?</p><p>${items.length}번 고른다. 진짜 내 돈이라고 생각하고.</p><p class="small">키보드: ← 지금, → 나중</p>`,
-    [['원래 실험', 'Kirby, Petry, Bickel(1999)의 27문항 화폐 선택 질문지. "오늘 54달러 vs 117일 뒤 55달러" 같은 선택을 한다. 여기서는 그중 9문항을 천 원 단위로 바꿨다.'],
-     ['재는 것', '지연 할인. 기다려야 하는 보상의 가치를 얼마나 깎아서 느끼는지. 성실성이 높은 사람일수록 나중의 큰 보상을 고르는 경향이 있다.'],
-     ['점수', '쌍곡선 모형 V = A / (1 + kD). 각 문항은 지금과 나중이 똑같이 느껴지는 k값을 가지고, 선택이 바뀌는 지점으로 내 k를 추정한다. k가 작을수록 잘 기다리는 사람.']], '시작', q);
+  intro(`<p class="big">지금 받을래, 나중에 더 받을래</p><p>${items.length}번 고르기.</p><p class="small">← 지금, → 나중</p>`, '시작', q);
   function q() { if (i >= items.length) return end(); const [a, b, d] = items[i];
     view(`<div style="width:100%;display:grid;justify-items:center;gap:14px"><p class="mute">${i + 1} / ${items.length}</p><div class="choice"><button id="cA"><b>${won(a * 1000)}</b><span>오늘 바로</span></button><button id="cB"><b>${won(b * 1000)}</b><span>${d}일 뒤</span></button></div></div>`);
     $('cA').onclick = () => pick(0); $('cB').onclick = () => pick(1); keyFn = e => { if (e.key === 'ArrowLeft') pick(0); if (e.key === 'ArrowRight') pick(1); }; }
@@ -547,23 +531,23 @@ function finishAll() { toast('도전 과제 달성!', '실험실 완주: 5개 �
 
 // ---------- results ----------
 const NICK = {
-  ISTJ: ['정시 출발 기관사', '약속한 시간, 정한 순서. 흔들리지 않는 쪽.'], ISFJ: ['든든한 조수석', '말없이 챙겨 두는 사람. 다들 나중에야 고마워한다.'],
-  INFJ: ['밤길의 등대', '조용히 멀리 보고, 남의 마음도 먼저 읽는다.'], INTJ: ['지도 그리는 설계자', '머릿속에 이미 전체 그림이 있다.'],
-  ISTP: ['조용한 정비공', '말보다 손. 막히면 뜯어보고 고친다.'], ISFP: ['창밖 보는 여행자', '목적지보다 가는 길. 자기 속도를 지킨다.'],
-  INFP: ['샛길의 시인', '남들이 안 가는 골목에서 의미를 찾는다.'], INTP: ['원리 탐구 연구원', '답보다 왜 그런지가 더 궁금하다.'],
-  ESTP: ['급발진 레이서', '생각은 달리면서 한다. 지금 이 순간이 우선.'], ESFP: ['휴게소 분위기 메이커', '어디서든 판을 벌인다.'],
-  ENFP: ['즉흥 로드트리퍼', '계획은 출발 핑계. 가는 곳마다 친구가 생긴다.'], ENTP: ['지름길 발명가', '정해진 길은 재미없다. 새 방법부터 시험한다.'],
-  ESTJ: ['일정표 반장', '누가 언제 뭘 할지 정리돼야 출발한다.'], ESFJ: ['간식 챙기는 총무', '모두 잘 먹고 잘 쉬었는지 챙긴다.'],
-  ENFJ: ['단체 여행 가이드', '사람들을 이끌고 다 같이 도착하게 만든다.'], ENTJ: ['원정대 대장', '목표를 정하면 길을 만든다.']
+  ISTJ: ['정시 출발 기관사', '약속한 시간, 정한 순서. 흔들리지 않는 쪽.'], ISFJ: ['든든한 조수석', '말없이 챙겨 두는 사람. 다들 나중에야 고마워함.'],
+  INFJ: ['밤길의 등대', '조용히 멀리 보고, 남의 마음도 먼저 읽음.'], INTJ: ['지도 그리는 설계자', '머릿속에 이미 전체 그림이 있음.'],
+  ISTP: ['조용한 정비공', '말보다 손. 막히면 뜯어보고 고침.'], ISFP: ['창밖 보는 여행자', '목적지보다 가는 길. 자기 속도를 지킴.'],
+  INFP: ['샛길의 시인', '남들이 안 가는 골목에서 의미를 찾음.'], INTP: ['원리 탐구 연구원', '답보다 왜 그런지가 더 궁금함.'],
+  ESTP: ['급발진 레이서', '생각은 달리면서 함. 지금 이 순간이 우선.'], ESFP: ['휴게소 분위기 메이커', '어디서든 판을 벌임.'],
+  ENFP: ['즉흥 로드트리퍼', '계획은 출발 핑계. 가는 곳마다 친구가 생김.'], ENTP: ['지름길 발명가', '정해진 길은 재미없음. 새 방법부터 시험함.'],
+  ESTJ: ['일정표 반장', '누가 언제 뭘 할지 정리돼야 출발함.'], ESFJ: ['간식 챙기는 총무', '모두 잘 먹고 잘 쉬었는지 챙김.'],
+  ENFJ: ['단체 여행 가이드', '사람들을 이끌고 다 같이 도착하게 만듦.'], ENTJ: ['원정대 대장', '목표를 정하면 길을 만듦.']
 };
 const LET = {
-  E: '풍선 앞에서 한 번 더 누르는 쪽. 보상 신호에도 빨리 끌려갔다.', I: '풍선 앞에서 먼저 멈추는 쪽. 보상이 보여도 대답이 쉽게 쏠리지 않았다.',
-  S: '벽돌을 보면 실제로 쓰는 장면부터 떠올렸다.', N: '벽돌 하나로 생각이 이곳저곳 뻗어 나갔다.',
-  T: '모르는 사람에게 주는 몫을 계산으로 정했다.', F: '모르는 사람 몫과 모두의 이득을 먼저 챙겼다.',
-  J: '오늘의 작은 돈보다 나중의 큰 돈을 기다렸다.', P: '나중보다 지금 손에 쥐는 쪽을 골랐다.'
+  E: '풍선 앞에서 한 번 더 누르는 쪽. 보상 신호에도 빨리 끌려갔음.', I: '풍선 앞에서 먼저 멈추는 쪽. 보상이 보여도 대답이 쉽게 쏠리지 않았음.',
+  S: '벽돌을 보면 실제로 쓰는 장면부터 떠올렸음.', N: '벽돌 하나로 생각이 이곳저곳 뻗어 나갔음.',
+  T: '모르는 사람에게 주는 몫을 계산으로 정했음.', F: '모르는 사람 몫과 모두의 이득을 먼저 챙겼음.',
+  J: '오늘의 작은 돈보다 나중의 큰 돈을 기다렸음.', P: '나중보다 지금 손에 쥐는 쪽을 골랐음.'
 };
-const SIT = { E: ['모임에서', '먼저 판을 벌이고 분위기를 띄운다.'], I: ['모임에서', '소수와 깊게 이야기할 때 편하다.'], S: ['새 일 배울 때', '매뉴얼대로 해 보며 감을 잡는다.'], N: ['새 일 배울 때', '원리부터 알고 나머지는 응용한다.'],
-  T: ['친구가 고민 상담할 때', '해결책부터 꺼낸다.'], F: ['친구가 고민 상담할 때', '일단 들어 주고 편을 들어 준다.'], J: ['여행 준비할 때', '숙소와 동선이 미리 정리돼 있다.'], P: ['여행 준비할 때', '표만 끊고 나머지는 가서 정한다.'] };
+const SIT = { E: ['모임에서', '먼저 판을 벌이고 분위기를 띄움.'], I: ['모임에서', '소수와 깊게 이야기할 때 편함.'], S: ['새 일 배울 때', '매뉴얼대로 해 보며 감을 잡음.'], N: ['새 일 배울 때', '원리부터 알고 나머지는 응용함.'],
+  T: ['친구가 고민 상담할 때', '해결책부터 꺼냄.'], F: ['친구가 고민 상담할 때', '일단 들어 주고 편을 들어 줌.'], J: ['여행 준비할 때', '숙소와 동선이 미리 정리돼 있음.'], P: ['여행 준비할 때', '표만 끊고 나머지는 가서 정함.'] };
 let R = null;
 function finish() {
   const b = D.bart, p = D.prt, a = D.aut;
@@ -572,14 +556,14 @@ function finish() {
   const code = (E >= .5 ? 'E' : 'I') + (N >= .5 ? 'N' : 'S') + (F >= .5 ? 'F' : 'T') + (J >= .5 ? 'J' : 'P');
   const real = GB.me?.real, match = TYPES.includes(real) ? [...real].filter((x, i) => x === code[i]).length : null;
   R = { E, N, F, J, code, real, match }; gbSave({ code, match });
-  done(`<p class="big">실험 끝. 게임이 찍은 MBTI는 ${code}.</p><p>아래에 실험별 분석이 있다.</p>`, '결과 보기'); $('nx').onclick = () => $('result').scrollIntoView({ behavior: RM ? 'auto' : 'smooth' });
+  done(`<p class="big">끝! 오늘의 MBTI는 ${code}</p>`, '결과 보기'); $('nx').onclick = () => $('result').scrollIntoView({ behavior: RM ? 'auto' : 'smooth' });
   show();
 }
 function meter(v, lo, hi, ref, refLab, loLab, hiLab) { const pos = x => Math.max(0, Math.min(100, (x - lo) / (hi - lo) * 100));
   return `<div class="meter"><i class="ref" style="left:${pos(ref)}%"></i><small style="left:${pos(ref)}%">${refLab}</small><i class="me" style="left:${pos(v)}%"></i><small style="left:0;transform:none">${loLab}</small><small style="left:auto;right:0;transform:none">${hiLab}</small></div>`; }
 function show() {
   const c = R.code, [nick, hook] = NICK[c], b = D.bart, p = D.prt, a = D.aut, m = D.mcq;
-  const vs = TYPES.includes(R.real) ? `<div class="vs">방명록에 적은 진짜 MBTI <b>${esc(R.real)}</b>. 게임이 <b>${R.match}글자</b> 맞혔다. ${R.match === 4 ? '행동이 성격을 그대로 드러냈다.' : R.match === 3 ? '거의 맞혔다.' : R.match === 2 ? '반만 맞혔다.' : '오늘은 평소와 다르게 움직였다.'}</div>` : '';
+  const vs = TYPES.includes(R.real) ? `<div class="vs">방명록에 적은 진짜 MBTI <b>${esc(R.real)}</b>. 게임이 <b>${R.match}글자</b> 맞힘. ${R.match === 4 ? '행동이 성격을 그대로 드러냈음.' : R.match === 3 ? '거의 맞힘.' : R.match === 2 ? '반만 맞힘.' : '오늘은 평소와 다르게 움직였음.'}</div>` : '';
   $('typeCard').innerHTML = `<div class="code">${[...c].map((x, i) => `<span class="${R.real && R.real[i] === x ? 'hit' : ''}">${x}</span>`).join('')}</div><h2>${nick}</h2><p class="hook">${hook}</p>${[...c].map(x => `<p>${LET[x]}</p>`).join('')}${vs}`;
   const AX = [['E', 'I', R.E, '풍선 불기 + 입 길이 맞히기', '외향성의 보상 민감성'], ['N', 'S', R.N, '벽돌 아이디어', '개방성의 발산적 사고'], ['F', 'T', R.F, '돈 나누기', '우호성의 나눔과 협력'], ['J', 'P', R.J, '지금 vs 나중', '성실성의 기다림']];
   $('axes').innerHTML = AX.map(([x, y, v, task, note]) => { const on = v >= .5, pc = Math.round(50 + Math.abs(v - .5) * 90), w = Math.abs(v - .5) * 90;
@@ -589,50 +573,72 @@ function show() {
   const A = [
     { t: '풍선 불기', s: '위험 감수 성향 (BART)', num: b.adj.toFixed(1) + '번', lab: '안 터진 풍선에서 평균 분 횟수', m: meter(b.adj, 0, 64, 32, '최적 32', '0', '64'),
       li: [['최적 대비', pct(b.adj / 32) + ' (원래 연구 참가자는 최적의 44% 정도)'], ['터진 풍선', `${b.pops} / ${b.n}개`], ['번 돈', won(b.bank)], ['들쭉날쭉한 정도', `변동계수 ${b.cv.toFixed(2)}`], ['터진 직후 풍선', b.nPop ? `평균 ${b.afterPop.toFixed(1)}번 (모은 직후 ${b.afterBank.toFixed(1)}번)` : '터진 적 없음']],
-      p: `원래 실험에서 참가자들은 터질 확률이 가장 낮은 파란 풍선을 평균 28번 불었다. 최적은 64번이니 사람들은 대체로 최적보다 덜 분다. 이 점수는 하루를 사이에 두고 다시 재도 꽤 비슷하게 나온다(r = .77). ${b.nPop && b.afterPop < b.afterBank - 2 ? '풍선이 터진 직후에는 눈에 띄게 덜 불었다. 손실에 바로 반응하는 편.' : '풍선이 터진 뒤에도 부는 횟수가 크게 줄지 않았다.'}` },
+      p: `원래 실험에서 참가자들은 터질 확률이 가장 낮은 파란 풍선을 평균 28번 불었음. 최적은 64번이니 사람들은 대체로 최적보다 덜 부는 편. 이 점수는 하루를 사이에 두고 다시 재도 꽤 비슷하게 나옴(r = .77). ${b.nPop && b.afterPop < b.afterBank - 2 ? '풍선이 터진 직후에는 눈에 띄게 덜 불었음. 손실에 바로 반응하는 편.' : '풍선이 터진 뒤에도 부는 횟수가 크게 줄지 않았음.'}` },
     { t: '입 길이 맞히기', s: '보상 민감성 (PRT)', num: p.logb.toFixed(2), lab: '반응 편향 log b', m: meter(p.logb, -.3, .6, .12, '보통 .1~.2', '-0.3', '0.6'),
       li: [['판별력 log d', p.logd.toFixed(2) + ' (입 길이를 실제로 구별한 정도)'], ['보상 잦은 쪽 정답률', pct(p.richHit)], ['보상 드문 쪽 정답률', pct(p.leanHit)], ['번 돈', won(p.money)]],
-      p: `log b = ½ log[(잦은쪽 정답 × 드문쪽 오답) / (잦은쪽 오답 × 드문쪽 정답)]. 0이면 어느 쪽에도 안 쏠렸다는 뜻이고, 클수록 보상이 잦은 대답을 더 자주 했다는 뜻. 보상 신호를 따라가는 정도라서 우울감이 있으면 작아지고, 외향성이 높으면 커진다는 연구가 있다. 원래는 300번이라 이 60번 버전은 잡음이 꽤 크다.` },
+      p: `log b = ½ log[(잦은쪽 정답 × 드문쪽 오답) / (잦은쪽 오답 × 드문쪽 정답)]. 0이면 어느 쪽에도 안 쏠렸다는 뜻이고, 클수록 보상이 잦은 대답을 더 자주 했다는 뜻. 보상 신호를 따라가는 정도라서 우울감이 있으면 작아지고, 외향성이 높으면 커진다는 연구가 있음. 원래는 300번이라 이 60번 버전은 잡음이 꽤 큼.` },
     { t: '벽돌 아이디어', s: '발산적 사고 (AUT)', num: a.n + '개', lab: '유창성: 90초 동안 낸 아이디어 수', m: meter(a.n, 0, 16, 6, '흔한 수준', '0', '16+'),
       li: [['독창성', `흔하지 않은 답 ${a.orig}개 (${pct(a.ratio)})`], ['유연성', `${a.flex}가지 분야`], ['정교성', `평균 ${a.elab.toFixed(1)}글자`], ['예시', esc(a.sample || '없음')]],
-      p: '아이디어 수가 많을수록, 그리고 흔한 답(집 짓기, 문 받침 같은 것)에서 멀수록 개방성이 높은 쪽으로 본다. 개방성은 Big Five 중 창의성과 가장 꾸준히 연결되는 성향이다. 원래 채점은 사람이 하고, 여기서는 단어 목록으로 대신했다.' },
+      p: '아이디어 수가 많을수록, 그리고 흔한 답(집 짓기, 문 받침 같은 것)에서 멀수록 개방성이 높은 쪽으로 봄. 개방성은 Big Five 중 창의성과 가장 꾸준히 연결되는 성향. 원래 채점은 사람이 하고, 여기서는 단어 목록으로 대신했음.' },
     { t: '돈 나누기', s: '관대함과 협력 (경제 게임)', num: pct(D.dict), lab: '독재자 게임에서 모르는 사람에게 준 비율', m: meter(D.dict, 0, 1, .283, '평균 28%', '0%', '100%'),
       li: [['공공재 기여', `${pct(D.pg)} (첫 판 평균 40~50%)`], ['공공재 최종 금액', won(D.pgPay)], ['혼자 최대 이득 전략', '독재자 0원, 공공재 0원']],
-      p: `독재자 게임에서 주는 돈은 0원과 절반(5,000원)에 사람이 몰린다. 아무도 보지 않는데 나누는 이유는 공정함, 미안함, 평판 걱정 등이 섞여 있다. 공공재 게임은 넣은 1원이 나에게 0.4원만 돌아오기 때문에 계산만 하면 0원이 이득이다. 그런데도 많이 넣었다면 계산보다 협력을 택한 것.` },
+      p: `독재자 게임에서 주는 돈은 0원과 절반(5,000원)에 사람이 몰림. 아무도 보지 않는데 나누는 이유는 공정함, 미안함, 평판 걱정 등이 섞여 있음. 공공재 게임은 넣은 1원이 나에게 0.4원만 돌아오기 때문에 계산만 하면 0원이 이득. 그런데도 많이 넣었다면 계산보다 협력을 택한 것.` },
     { t: '지금 vs 나중', s: '지연 할인 (Kirby MCQ)', num: `${m.n}/${m.total}`, lab: '기다리는 쪽을 고른 횟수', m: meter(Math.log10(m.k), -4, 0, Math.log10(.02), '보통', '잘 기다림', '못 기다림'),
       li: [['추정 할인율 k', m.k.toFixed(4) + ' (하루당)'], ['1년 뒤 10만 원의 체감 가치', `지금 돈 ${won(year)}`], ['선택 일관성', pct(m.cons)]],
-      p: `V = A / (1 + kD)에서 k가 작을수록 미래의 돈을 덜 깎아서 느낀다. 9문항은 k가 0.00016부터 0.25까지 고르게 퍼져 있어서, 어느 지점에서 '지금'으로 바뀌는지로 k를 잡는다. 일관성이 낮으면 선택이 왔다 갔다 했다는 뜻이라 k가 덜 정확하다.` }
+      p: `V = A / (1 + kD)에서 k가 작을수록 미래의 돈을 덜 깎아서 느낌. 9문항은 k가 0.00016부터 0.25까지 고르게 퍼져 있어서, 어느 지점에서 '지금'으로 바뀌는지로 k를 잡음. 일관성이 낮으면 선택이 왔다 갔다 했다는 뜻이라 k가 덜 정확함.` }
   ];
-  $('ana').innerHTML = A.map(x => `<article class="an"><div><p class="k">${x.s}</p><h3>${x.t}</h3><div class="num">${x.num}</div><p class="mute">${x.lab}</p>${x.m}</div><div><ul>${x.li.map(([k, v]) => `<li><span>${k}</span><span>${v}</span></li>`).join('')}</ul><p style="margin-top:12px">${x.p}</p></div></article>`).join('');
+const NOTE = [
+  [['원래 실험', 'Lejuez 연구진(2002). 풍선 90개(주황, 노랑, 파랑 30개씩), 한 번 불 때마다 5센트. 색마다 터지는 확률이 다름.'],
+   ['재는 것', '보상 때문에 손실 위험을 얼마나 감수하나(위험 감수 성향). 점수 높을수록 자극 추구, 충동성 설문 점수도 높게 나옴. 재검사 신뢰도 r = .77 정도로 꽤 안정적(White 외, 2008).'],
+   ['점수 내는 법', '안 터진 풍선에서 분 횟수 평균(adjusted average pumps). 터진 풍선은 원래 어디서 멈추려 했는지 알 수 없어서 뺌.'],
+   ['여기서 바꾼 것', '풍선 12개, 한 색만, 1~64번 사이 무작위로 터짐. 기대 수익 제일 큰 지점은 32번 근처. 원래 실험에서도 사람들은 최적값보다 한참 일찍 멈추는 편.']],
+  [['원래 실험', 'Pizzagalli 연구진(2005). 지름 25mm 얼굴에 11.5mm 또는 13mm 입이 0.1초 나옴. 100번씩 3블록, 총 300번.'],
+   ['숨은 장치', '한쪽 답(예: 길다)을 맞혔을 때 보상이 3배 자주 나옴. 참가자는 모름. 여기서도 사람마다 어느 쪽인지 무작위로 정해졌음.'],
+   ['재는 것', '보상 민감성. 보상 잦은 쪽으로 대답이 얼마나 쏠리나를 신호 탐지 이론의 반응 편향 log b로 계산. 외향성 높을수록 이 쏠림이 크다는 결과 있음(Blain 외).'],
+   ['여기서 바꾼 것', '60번, 맞힌 쪽 보상 확률 60% 대 20%, 보상 20원. 판 수가 적어서 원래보다 흔들림이 큼.']],
+  [['원래 실험', 'Guilford(1967)의 대체 용도 과제. "벽돌 쓸모 최대한 많이"가 제일 유명한 문항.'],
+   ['재는 것', '발산적 사고. 답이 하나가 아닌 문제에서 아이디어를 넓게 뻗는 힘. Big Five 중 개방성이랑 제일 꾸준히 연결됨(McCrae, 1987).'],
+   ['점수 내는 법', '유창성(개수), 독창성(얼마나 드문가), 유연성(아이디어 종류 수), 정교성(얼마나 구체적인가) 네 가지.'],
+   ['여기서 바꾼 것', '원래는 사람이 채점함. 여기선 독창성은 흔한 답 목록에 없는 것, 유연성은 단어로 나눈 분야 수, 정교성은 평균 글자 수로 대신 계산.']],
+  [['독재자 게임', '받은 돈 일부를 모르는 사람한테 줄 수 있고, 상대는 거절 못 함. Kahneman 외(1986), Forsythe 외(1994)에서 시작. 수백 개 실험 메타분석에서 평균 28.3% 줌. 0원이랑 반반에 사람이 몰림(Engel, 2011).'],
+   ['공공재 게임', '4명이 공동 통에 넣은 돈이 1.6배 돼서 똑같이 나눔. 넣은 1원은 나한테 0.4원만 돌아옴. 혼자 이득 보려면 0원이 정답인데, 다 넣으면 모두 이득. 첫 판 평균 기여는 보통 40~50%.'],
+   ['재는 것', '모르는 사람을 향한 관대함과 협력. 우호성 높을수록 이런 게임에서 더 나누고 더 협력한다는 정리 있음(Zhao & Smillie, 2015).'],
+   ['여기서 바꾼 것', '다른 3명은 진짜 사람이 아니고 평균값 근처로 넣었다고 가정한 가상 참가자.']],
+  [['원래 실험', 'Kirby, Petry, Bickel(1999)의 27문항 화폐 선택 질문지. "오늘 54달러 vs 117일 뒤 55달러" 같은 선택.'],
+   ['재는 것', '지연 할인. 기다려야 받는 보상을 얼마나 깎아서 느끼나. 성실성 높을수록 나중의 큰 보상을 고르는 경향(Manning 외, 2014).'],
+   ['점수 내는 법', '쌍곡선 모형 V = A / (1 + kD). 문항마다 지금이랑 나중이 똑같이 느껴지는 k값이 있고, 선택이 바뀌는 지점으로 내 k를 추정. k 작을수록 잘 기다리는 사람.'],
+   ['여기서 바꾼 것', '27문항 중 9문항만, 달러를 천 원 단위로 바꿈.']]
+];
+  $('ana').innerHTML = A.map((x, i) => `<article class="an"><div><p class="k">${x.s}</p><h3>${x.t}</h3><div class="num">${x.num}</div><p class="mute">${x.lab}</p>${x.m}</div><div><ul>${x.li.map(([k, v]) => `<li><span>${k}</span><span>${v}</span></li>`).join('')}</ul><p style="margin-top:12px">${x.p}</p></div><details class="note" open><summary>어떤 실험이었나</summary><dl>${NOTE[i].map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl></details></article>`).join('');
   drawCmp();
-  $('result').hidden = false;
+  $('result').hidden = false; $('refs').hidden = false;
 }
 const CMP = {
   EI: { game: '보상이 걸린 상황에서 얼마나 앞으로 나가는가 (풍선, 보상 신호)', mbti: '사람들 속에서 기운이 나는가, 혼자 있을 때 충전되는가',
-    same: '외향성의 중심에는 보상에 끌리는 성향이 있다는 이론(Smillie, 2013)이 있다. 사람을 좋아하는 마음과 보상을 쫓는 마음이 한 사람 안에서 같이 움직였다는 뜻.',
-    diff: '게임은 외향성 중 "보상을 향해 돌진하는" 면만 본다. MBTI의 E/I는 주로 "사람과 있을 때 에너지가 나는가"를 묻는다. 사람은 좋아해도 돈 앞에서 조심스러운 사람, 혼자가 편해도 위험은 즐기는 사람이 흔하다. 풍선 12개는 운의 영향도 크다. 초반에 일찍 터지면 누구나 몸을 사린다.' },
+    same: '외향성의 중심에는 보상에 끌리는 성향이 있다는 이론(Smillie, 2013)이 있음. 사람을 좋아하는 마음과 보상을 쫓는 마음이 한 사람 안에서 같이 움직였다는 뜻.',
+    diff: '게임은 외향성 중 "보상을 향해 돌진하는" 면만 봄. MBTI의 E/I는 주로 "사람과 있을 때 에너지가 나는가"를 물음. 사람은 좋아해도 돈 앞에서 조심스러운 사람, 혼자가 편해도 위험은 즐기는 사람이 흔함. 풍선 12개는 운의 영향도 큼. 초반에 일찍 터지면 누구나 몸을 사림.' },
   SN: { game: '90초 안에 벽돌 쓰임새를 얼마나 많이, 얼마나 엉뚱하게 떠올리는가', mbti: '구체적인 사실을 믿는가, 가능성과 의미를 더 보는가',
     same: '발산적 사고는 Big Five 개방성과 가장 꾸준히 붙어 다니는 능력이고, 개방성은 MBTI S/N과 겹친다(McCrae & Costa, 1989). 아이디어가 뻗어 나가는 방식이 평소 정보를 받아들이는 방식과 맞았다는 뜻.',
-    diff: '이 과제는 성향보다 능력에 가깝다. 타자 속도, 휴대폰 키보드, 그날 컨디션, 시간 압박에 숫자가 크게 흔들린다. 반대로 S 성향이어도 실용적인 아이디어를 빠르게 많이 내면 N 쪽으로 나온다. 독창성을 단어 목록으로 채점한 것도 한계다.' },
+    diff: '이 과제는 성향보다 능력에 가까움. 타자 속도, 휴대폰 키보드, 그날 컨디션, 시간 압박에 숫자가 크게 흔들림. 반대로 S 성향이어도 실용적인 아이디어를 빠르게 많이 내면 N 쪽으로 나옴. 독창성을 단어 목록으로 채점한 것도 한계.' },
   TF: { game: '얼굴 모르는 사람에게 돈을 얼마나 나누고 공동의 이익에 얼마나 보태는가', mbti: '결정할 때 논리와 원칙이 먼저인가, 사람과 관계가 먼저인가',
     same: '우호성이 높은 사람은 경제 게임에서 더 많이 나누고 더 협력한다(Zhao & Smillie, 2015). 평소 사람을 먼저 생각하는 기준이 돈 앞에서도 그대로 나왔다는 뜻.',
-    diff: 'T 성향도 "공정하게 반반"이 원칙이면 많이 준다. 반대로 F 성향도 상대가 얼굴 없는 익명이면 덜 줄 수 있다. 공감은 보통 구체적인 사람에게 작동하기 때문이다. 게다가 돈이 가상이라 실제 돈일 때보다 관대해지기 쉽다.' },
+    diff: 'T 성향도 "공정하게 반반"이 원칙이면 많이 줌. 반대로 F 성향도 상대가 얼굴 없는 익명이면 덜 줄 수 있음. 공감은 보통 구체적인 사람에게 작동하기 때문. 게다가 돈이 가상이라 실제 돈일 때보다 관대해지기 쉬움.' },
   JP: { game: '오늘 받는 작은 돈과 며칠 뒤 큰 돈 중 무엇을 고르는가', mbti: '계획하고 정리된 상태가 편한가, 열어 두고 맞춰 가는 게 편한가',
-    same: '성실성이 높은 사람은 나중의 큰 보상을 더 잘 기다린다는 연구(Manning 외, 2014)가 있고, 성실성은 MBTI J/P와 겹친다. 계획적인 성향이 돈 앞의 인내심으로도 나왔다는 뜻.',
-    diff: '지연 할인은 성격보다 처한 상황에 더 크게 흔들린다. 당장 쓸 돈이 필요한 학생, "나중에 진짜 줄까" 의심하는 사람은 계획형이어도 지금을 고른다. 반대로 P 성향이어도 돈 문제만큼은 철저할 수 있다. 9문항이라 한두 번 마음이 바뀌면 결과가 뒤집힌다.' }
+    same: '성실성이 높은 사람은 나중의 큰 보상을 더 잘 기다린다는 연구(Manning 외, 2014)가 있고, 성실성은 MBTI J/P와 겹침. 계획적인 성향이 돈 앞의 인내심으로도 나왔다는 뜻.',
+    diff: '지연 할인은 성격보다 처한 상황에 더 크게 흔들림. 당장 쓸 돈이 필요한 학생, "나중에 진짜 줄까" 의심하는 사람은 계획형이어도 지금을 고름. 반대로 P 성향이어도 돈 문제만큼은 철저할 수 있음. 9문항이라 한두 번 마음이 바뀌면 결과가 뒤집힘.' }
 };
 function drawCmp() {
   const real = R.real, c = R.code, keys = ['EI', 'SN', 'TF', 'JP'], lean = [R.E, R.N, R.F, R.J];
   $('realSel').innerHTML = '<option value="">진짜 MBTI 고르기</option>' + TYPES.map(t => `<option ${t === real ? 'selected' : ''}>${t}</option>`).join('') + `<option value="?" ${real === '?' ? 'selected' : ''}>잘 모름</option>`;
-  if (!TYPES.includes(real)) { $('cmp').innerHTML = '<p class="mute">진짜 MBTI를 고르면 축마다 같은 이유, 다른 이유가 나온다.</p>'; return; }
+  if (!TYPES.includes(real)) { $('cmp').innerHTML = '<p class="mute">진짜 MBTI를 고르면 축마다 같은 이유, 다른 이유가 나옴.</p>'; return; }
   $('cmp').innerHTML = keys.map((k, i) => { const x = CMP[k], ok = real[i] === c[i], pc = Math.round(50 + Math.abs(lean[i] - .5) * 90), weak = pc < 62;
     return `<div class="cp"><div class="hd"><span class="lt">${real[i]} → ${c[i]}</span><span class="badge ${ok ? 'ok' : 'no'}">${ok ? '일치' : '불일치'}</span><span class="mute">게임 쪽 기울기 ${pc}%${weak ? ', 거의 반반' : ''}</span></div>
-      <p><b>게임이 본 것</b> ${x.game}</p><p><b>MBTI가 묻는 것</b> ${x.mbti}</p><h4>${ok ? '같게 나온 이유' : '다르게 나온 이유'}</h4><p>${ok ? x.same : x.diff}</p>${weak ? '<p class="mute">기울기가 60% 아래면 동전 던지기와 크게 다르지 않다. 한 번 더 하면 뒤집힐 수 있다.</p>' : ''}</div>`; }).join('')
-    + `<div class="cmpall" style="grid-column:1/-1"><b>${R.match}글자 일치.</b> 무작위로 찍어도 평균 2글자는 맞는다. 그래서 3글자 이상이면 행동과 자기 인식이 꽤 겹친 편이고, 1글자 이하면 오늘의 행동이 평소 생각하는 나와 꽤 달랐다는 뜻이다. 설문과 행동 실험은 원래 약하게만 연결되니(Dang 외, 2020) 어느 쪽이든 이상한 결과는 아니다.</div>`;
+      <p><b>게임이 본 것</b> ${x.game}</p><p><b>MBTI가 묻는 것</b> ${x.mbti}</p><h4>${ok ? '같게 나온 이유' : '다르게 나온 이유'}</h4><p>${ok ? x.same : x.diff}</p>${weak ? '<p class="mute">기울기가 60% 아래면 동전 던지기와 크게 다르지 않음. 한 번 더 하면 뒤집힐 수 있음.</p>' : ''}</div>`; }).join('')
+    + `<div class="cmpall" style="grid-column:1/-1"><b>${R.match}글자 일치.</b> 무작위로 찍어도 평균 2글자는 맞음. 그래서 3글자 이상이면 행동과 자기 인식이 꽤 겹친 편이고, 1글자 이하면 오늘의 행동이 평소 생각하는 나와 꽤 달랐다는 뜻. 설문과 행동 실험은 원래 약하게만 연결되니(Dang 외, 2020) 어느 쪽이든 이상한 결과는 아님.</div>`;
 }
 $('realSel').onchange = () => { const v = $('realSel').value; R.real = v; R.match = TYPES.includes(v) ? [...v].filter((x, i) => x === R.code[i]).length : null; gbSave({ real: v, match: R.match }); show(); };
 $('again').onclick = () => { $('result').hidden = true; wallet = 0; $('wv').textContent = '0'; frame(1); $('lab').scrollIntoView({ behavior: RM ? 'auto' : 'smooth' }); };
-$('copy').onclick = async () => { const t = `What is your MiniBTI?\n미니게임이 찍은 내 MBTI: ${R.code} ${NICK[R.code][0]}` + (R.match !== null ? `\n진짜 ${R.real}, ${R.match}글자 적중` : ''); try { await navigator.clipboard.writeText(t); $('copied').textContent = '복사됨'; } catch (e) { $('copied').textContent = '복사가 막혀 있다'; } };
+$('copy').onclick = async () => { const t = `What is your MiniBTI?\n미니게임이 찍은 내 MBTI: ${R.code} ${NICK[R.code][0]}` + (R.match !== null ? `\n진짜 ${R.real}, ${R.match}글자 적중` : ''); try { await navigator.clipboard.writeText(t); $('copied').textContent = '복사됨'; } catch (e) { $('copied').textContent = '복사가 막혀 있음'; } };
 frame(0);
 }
 </script>
